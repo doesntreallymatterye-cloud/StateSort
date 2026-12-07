@@ -88,4 +88,3 @@ Export `normalizeState(input: string): string | null`, returning a full state na
 - [x] Finish the remaining browser checks from Task 2. Record actual command results and any limitation in the handoff; fix failures and rerun the affected check before claiming success.
 
 The total budget is **115 minutes**, including contingency. Defer persistence, imports, exports, accounts, hosting, and extra styling if time is tight; retain all required behavior and acceptance verification.
-
