@@ -132,6 +132,7 @@ function renderResults(result) {
     body.className = 'state-group';
     const groupRow = document.createElement('tr');
     const heading = document.createElement('th');
+    heading.id = `state-${group.state.toLowerCase().replaceAll(' ', '-')}`;
     heading.scope = 'rowgroup';
     heading.colSpan = 3;
     const title = document.createElement('div');
@@ -151,6 +152,7 @@ function renderResults(result) {
       row.className = 'business-result';
       for (const field of fields) {
         const cell = document.createElement('td');
+        cell.setAttribute('headers', `${heading.id} column-${field}`);
         cell.textContent = business[field];
         row.append(cell);
       }
