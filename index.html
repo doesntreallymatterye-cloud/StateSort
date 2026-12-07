@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#244e3e">
+    <meta name="description" content="Organize 10 US businesses by state. Enter business names, cities, and states to create a sorted table with a count for each state.">
+    <title>StateSort — Businesses, organized by state</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to business organizer</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="StateSort home">
+          <svg class="brand-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M10 11h16M10 18h11M10 25h6" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+          <span>State<span class="brand-light">Sort</span></span>
+        </a>
+        <span class="header-description">A simple business organizer</span>
+      </div>
+    </header>
+
+    <main id="main" class="workspace">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">LESS SORTING. MORE CLARITY.</p>
+          <h1 id="page-title">Your businesses.<br><span>Sorted by state.</span></h1>
+        </div>
+        <p class="intro-description">Enter 10 businesses and turn your list into a clear, alphabetical breakdown. Every business included. Every state counted.</p>
+      </section>
+
+      <noscript><p class="noscript-message">Please enable JavaScript to enter and group your businesses.</p></noscript>
+
+      <div class="organizer-grid">
+        <section class="panel editor-panel" aria-labelledby="editor-title">
+          <div class="panel-heading editor-heading">
+            <div>
+              <h2 id="editor-title">Your businesses</h2>
+              <p>Start with your list, or try ours.</p>
+            </div>
+            <button class="button button-secondary" id="load-sample" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.5"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="6" rx="1.5"/></svg>
+              Load sample data
+            </button>
+          </div>
+
+          <div class="entry-progress">
+            <span id="completion-label">0 of 10 complete</span>
+            <div class="progress-track" role="progressbar" aria-label="Completed business records" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="completion-bar"></span></div>
+          </div>
+
+          <form id="business-form" novalidate>
+            <div id="error-summary" class="error-summary" tabindex="-1" aria-labelledby="error-title" hidden>
+              <h3 id="error-title">A few details need your attention</h3>
+              <ul id="error-list"></ul>
+            </div>
+            <div class="entry-headings" aria-hidden="true"><span></span><span>Business name</span><span>City</span><span>State</span></div>
+            <div id="business-rows"></div>
+            <datalist id="state-options"></datalist>
+            <div class="editor-footer">
+              <p class="required-note">All three fields are required.</p>
+              <button class="button button-primary" type="submit">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h10M8 18h7"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></svg>
+                Group by state
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="results-column">
+          <section class="panel results-panel" id="results-panel" aria-labelledby="results-title">
+            <div class="panel-heading">
+              <h2 id="results-title">State breakdown</h2>
+              <p>Your list, with everything in its place.</p>
+            </div>
+
+            <div id="empty-results" class="empty-results">
+              <svg class="organization-illustration" width="220" height="166" viewBox="0 0 220 166" fill="none" aria-hidden="true">
+                <rect x="44" y="14" width="132" height="138" rx="14" fill="#f0f5ee"/>
+                <rect x="59" y="30" width="102" height="31" rx="7" fill="white" stroke="#d8e4d5"/>
+                <rect x="69" y="40" width="12" height="12" rx="3" fill="#bed0b8"/>
+                <path d="M91 42h34M91 49h23" stroke="#a8bca4" stroke-width="3" stroke-linecap="round"/>
+                <rect x="59" y="69" width="102" height="31" rx="7" fill="white" stroke="#d8e4d5"/>
+                <rect x="69" y="79" width="12" height="12" rx="3" fill="#bed0b8"/>
+                <path d="M91 81h42M91 88h28" stroke="#a8bca4" stroke-width="3" stroke-linecap="round"/>
+                <rect x="59" y="108" width="102" height="27" rx="7" fill="white" stroke="#d8e4d5"/>
+                <path d="M72 121h56" stroke="#a8bca4" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="168" cy="126" r="22" fill="#285640" stroke="white" stroke-width="5"/>
+                <path d="m160 126 5 5 10-11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 id="empty-title">A little order starts here.</h3>
+              <p id="empty-description">Fill in your 10 businesses, then select<br class="desktop-break"> <strong>Group by state</strong> to see the big picture.</p>
+            </div>
+
+            <div id="grouped-results" hidden>
+              <dl class="result-summary">
+                <div><dt>Businesses</dt><dd id="business-total">0</dd></div>
+                <div><dt>States</dt><dd id="state-total">0</dd></div>
+                <div class="sort-summary"><dt>Sorted by</dt><dd>State, then name</dd></div>
+              </dl>
+              <div class="table-scroll" role="region" aria-label="Businesses grouped by state" tabindex="0">
+                <table id="results-table">
+                  <caption class="sr-only">All submitted businesses, grouped alphabetically by full state name and then by business name</caption>
+                  <thead><tr><th scope="col">Name</th><th scope="col">City</th><th scope="col">State</th></tr></thead>
+                </table>
+              </div>
+              <div class="results-footer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                <span id="results-confirmation">All 10 businesses accounted for.</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="state-hint" aria-labelledby="state-hint-title">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div><h3 id="state-hint-title">California or CA? Both work.</h3><p>Use a full state name or its two-letter code. We’ll put them in the same group.</p></div>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="workspace-footer">
+        <span>Small list. Clear picture.</span>
+        <span>Your list stays in this tab. Refreshing clears it.</span>
+      </footer>
+    </main>
+    <p id="live-message" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>
